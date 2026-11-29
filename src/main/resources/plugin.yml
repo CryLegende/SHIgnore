@@ -1,0 +1,52 @@
+name: SHIgnore
+version: '${project.version}'
+main: org.Cry_Legende.sHIgnore.SHIgnore
+api-version: '1.21'
+author: Cry_Legende
+description: Ignorer un joueur partout sur le réseau, avec le menu de ses joueurs ignorés.
+# Tous facultatifs. ChatControl : chat, messages privés et mentions. SuperiorSkyblock2 : invitations d'île.
+# TradeSystem : demandes d'échange. SHSkins : skin des têtes du menu.
+softdepend:
+  - ChatControl
+  - SuperiorSkyblock2
+  - TradeSystem
+  - SHSkins
+# Chargées par Paper dans le classloader du plugin : le serveur n'embarque que les pilotes MySQL et SQLite.
+libraries:
+  - com.zaxxer:HikariCP:5.1.0
+  - org.mariadb.jdbc:mariadb-java-client:3.4.1
+
+commands:
+  ignore:
+    description: Le menu de vos joueurs ignorés, ou ignorer un joueur.
+    usage: /<command> [joueur]
+    aliases:
+      - ig
+      - ignorer
+  shignore:
+    description: Administration de SHIgnore.
+    usage: /<command> <list|import|reload>
+
+permissions:
+  shignore.use:
+    description: /ignore et son menu.
+    default: true
+  shignore.bypass:
+    description: Ne peut pas être ignoré, ses messages et demandes passent toujours.
+    default: op
+  shignore.admin:
+    description: Toutes les sous-commandes de /shignore.
+    default: op
+    children:
+      shignore.admin.list: true
+      shignore.admin.import: true
+      shignore.admin.reload: true
+  shignore.admin.list:
+    description: Ouvrir et modifier la liste des joueurs ignorés d'un joueur.
+    default: op
+  shignore.admin.import:
+    description: Reprendre les listes d'ignorés d'EssentialsX.
+    default: op
+  shignore.admin.reload:
+    description: Recharger config.yml et messages.yml.
+    default: op

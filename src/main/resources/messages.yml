@@ -1,0 +1,108 @@
+# Messages de SHIgnore. Codes & et &#rrggbb, {nom} = valeur insérée. [/commande] devient cliquable, avec le texte de
+# survol « survol-commande ». Un message vide n'est pas envoyé. Une clé absente garde le texte d'origine du plugin.
+
+survol-commande: "&7Cliquez pour lancer &e{commande}"
+
+mots:
+  joueur: "joueur"
+  joueurs: "joueurs"
+
+ignore:
+  ajoute: "&7&l« &a&lSH &8&l» &7Vous ignorez maintenant &a{joueur}&7. Ses messages et ses demandes ne vous arrivent plus. Votre liste est dans [/ignore]."
+  retire: "&7&l« &a&lSH &8&l» &7Vous n'ignorez plus &a{joueur}&7."
+  soi-meme: "&7&l« &c&lSH &8&l» &7Vous ne pouvez pas vous ignorer vous-même."
+  introuvable: "&7&l« &c&lSH &8&l» &7Aucun joueur nommé &c{joueur} &7n'est jamais venu sur le serveur."
+  staff: "&7&l« &c&lSH &8&l» &c{joueur} &7fait partie du staff et ne peut pas être ignoré."
+  limite: "&7&l« &c&lSH &8&l» &7Vous ignorez déjà &c{limite} &7joueurs, le maximum. Retirez-en un dans [/ignore]."
+  console: "&7&l« &c&lSH &8&l» &7Cette commande se lance en jeu."
+  pas-charge: "&7&l« &6&lSH &8&l» &7Votre liste se charge encore, réessayez dans un instant."
+
+# Envoyés à celui qui est bloqué. Le chat et les mentions sont bloqués sans message.
+bloque:
+  prive: "&7&l« &c&lSH &8&l» &c{joueur} &7ne reçoit pas vos messages privés."
+  demande: "&7&l« &c&lSH &8&l» &c{joueur} &7ne reçoit pas vos demandes."
+  vous-ignorez: "&7&l« &6&lSH &8&l» &7Vous ignorez &6{joueur}&7. Pour lui écrire ou lui envoyer une demande, retirez-le de [/ignore]."
+
+menu:
+  titre: "&8&lJoueurs ignorés"
+  titre-autre: "&8&lIgnorés de {joueur}"
+  titre-choix: "&8&lIgnorer un joueur"
+  # {page} et {pages} disponibles dans les flèches.
+  precedent:
+    nom: "&ePage précédente"
+    lore:
+      - "&7Page {page}/{pages}"
+  suivant:
+    nom: "&ePage suivante"
+    lore:
+      - "&7Page {page}/{pages}"
+  info:
+    nom: "&e&lJoueurs ignorés"
+    lore:
+      - "&7Vous ignorez &e{nombre}&7."
+      - ""
+      - "&7Leurs messages ne s'affichent plus"
+      - "&7chez vous, et ils ne peuvent plus"
+      - "&7vous écrire ni vous envoyer de demande."
+      - ""
+      - "&7Pour un joueur hors ligne, tapez"
+      - "&e/ignore <pseudo>&7."
+  info-autre:
+    nom: "&e&lIgnorés de {joueur}"
+    lore:
+      - "&e{joueur} &7ignore &e{nombre}&7."
+  info-choix:
+    nom: "&e&lIgnorer un joueur"
+    lore:
+      - "&7Cliquez sur un joueur connecté"
+      - "&7pour l'ignorer."
+      - ""
+      - "&7Pour un joueur hors ligne, tapez"
+      - "&e/ignore <pseudo>&7."
+  vide:
+    nom: "&aVous n'ignorez personne"
+    lore:
+      - "&7Le bouton du bas ajoute un joueur."
+  vide-autre:
+    nom: "&a{joueur} n'ignore personne"
+    lore: []
+  vide-choix:
+    nom: "&aAucun joueur à ignorer"
+    lore:
+      - "&7Aucun autre joueur connecté."
+  tete:
+    nom: "&c{joueur}"
+    lore:
+      - "&7Ignoré depuis le &f{date}"
+      - ""
+      - "&e(( Cliquez pour ne plus l'ignorer ))"
+  tete-choix:
+    nom: "&f{joueur}"
+    lore:
+      - ""
+      - "&e(( Cliquez pour l'ignorer ))"
+  ajouter:
+    nom: "&e&lIgnorer un joueur"
+    lore:
+      - "&7Choisissez parmi les joueurs connectés."
+  retour:
+    nom: "&eRetour"
+    lore:
+      - "&7Vos joueurs ignorés."
+  quitter:
+    nom: "&eRetour"
+    lore: []
+
+admin:
+  usage: "&7&l« &e&lSH &8&l» &7Tapez &e/shignore {sous-commandes}&7."
+  list-usage: "&7&l« &e&lSH &8&l» &7Tapez &e/shignore list <joueur>&7."
+  list-console: "&7&l« &e&lSH &8&l» &e{joueur} &7ignore &e{nombre}&7. {liste}"
+  list-vide: "&7&l« &e&lSH &8&l» &e{joueur} &7n'ignore personne."
+  import-debut: "&7&l« &e&lSH &8&l» &7Lecture des listes d'EssentialsX..."
+  import-fin: "&7&l« &a&lSH &8&l» &a{ajoutes} &7ignore(s) repris pour &a{joueurs} &7joueur(s), &e{deja} &7déjà présent(s)."
+  import-absent: "&7&l« &c&lSH &8&l» &7Dossier introuvable, &c{dossier}&7."
+  import-erreur: "&7&l« &c&lSH &8&l» &7Import interrompu, &c{erreur}&7."
+  reload: "&7&l« &a&lSH &8&l» &7config.yml et messages.yml rechargés."
+  reload-erreur: "&7&l« &c&lSH &8&l» &7Rien n'a changé, &c{fichier} &7est invalide. &c{erreur}"
+  reload-redemarrage: "&7&l« &6&lSH &8&l» &7La section &6base-de-donnees &7a changé, elle s'applique au prochain redémarrage."
+  sans-droit: "&7&l« &c&lSH &8&l» &7Vous n'avez pas la permission."

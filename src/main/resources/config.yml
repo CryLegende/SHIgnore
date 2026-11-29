@@ -1,0 +1,132 @@
+# ======================================================================== #
+# SHIgnore
+#
+# Plugin : ignorer un joueur. Celui qu'on ignore disparaît de notre chat, ne peut plus nous écrire en privé, nous
+# mentionner, ni nous envoyer de demande (téléportation, échange, invitation d'île, duel, mail...). Les listes sont
+# gardées en base MariaDB, partagée par tous les serveurs qui ont le plugin : une liste suit le joueur partout et ne
+# s'efface jamais toute seule.
+#
+# Commandes :
+#   /ignore                    Ouvre le menu des joueurs ignorés (alias : /ig, /ignorer ; /ignore liste aussi).
+#   /ignore <joueur>           Ignore un joueur, connecté ou non, ou ne l'ignore plus s'il l'était déjà.
+#   /shignore list <joueur>    Ouvre le menu des joueurs ignorés d'un joueur pour le consulter ou le modifier
+#                              (depuis la console : la liste dans le chat).
+#   /shignore import           Reprend les listes d'ignorés d'EssentialsX (plugins/Essentials/userdata) sans doublon.
+#   /shignore reload           Recharge config.yml et messages.yml.
+#
+# Permissions :
+#   shignore.use               /ignore et son menu (par défaut : tous).
+#   shignore.bypass            Ne peut pas être ignoré, ses messages et demandes passent toujours (op par défaut,
+#                              à donner au staff).
+#   shignore.admin             Toutes les sous-commandes de /shignore (op par défaut).
+#   shignore.admin.list, shignore.admin.import, shignore.admin.reload   Une par sous-commande (op par défaut).
+#
+# Ce qui est bloqué :
+#   - le chat, les messages privés et les mentions passent par ChatControl (le chat de tout autre plugin qui respecte
+#     les destinataires du chat de Paper est filtré aussi) ;
+#   - les invitations d'île par SuperiorSkyblock2 et les demandes d'échange par TradeSystem, d'où qu'elles viennent
+#     (commande, menu, clic sur le joueur) ;
+#   - les autres demandes par leur commande, listée dans « commandes » plus bas.
+# Le staff (shignore.bypass) passe toujours. Dans ChatControl, la section Ignore doit rester coupée (Enabled: false) :
+# c'est ce plugin qui répond à /ignore.
+#
+# Un reload valide les deux fichiers avant de les appliquer : si l'un est invalide, rien ne change et le message donne
+# le fichier et l'erreur. Il ne touche pas aux listes. Demande un redémarrage : la section base-de-donnees.
+# ======================================================================== #
+
+base-de-donnees:
+  hote: localhost
+  port: 3306
+  base: Global
+  utilisateur: Serveur
+  mot-de-passe: CHANGE_ME
+  table: shignore
+  # Connexions ouvertes en même temps vers la base.
+  connexions: 3
+
+# Nombre maximum de joueurs ignorés par joueur.
+limite: 200
+
+# true : un joueur qui en ignore un autre ne peut pas non plus lui écrire en privé ni lui envoyer de demande
+# (sinon l'autre recevrait un message auquel il ne peut pas répondre).
+sens-inverse: true
+
+# Ce que l'ignore bloque. false pour laisser passer.
+bloquer:
+  # Ses messages dans le chat.
+  chat: true
+  # Ses messages privés (/msg, /r...).
+  messages-prives: true
+  # Le son quand il écrit votre pseudo dans le chat.
+  mentions: true
+  # Ses invitations sur son île (SuperiorSkyblock2).
+  invitations-ile: true
+  # Ses demandes d'échange (TradeSystem).
+  echanges: true
+
+# Demandes envoyées par une commande : le nom de la commande et la position du pseudo visé (1 = le premier mot après
+# la commande). Les alias de la commande suivent, et « /plugin:commande » aussi. Une sous-commande s'écrit avec la
+# commande (exemple : « clan invite: 2 »). La commande est refusée quand le joueur visé ignore celui qui l'envoie.
+commandes:
+  tpa: 1
+  tpahere: 1
+  duel: 1
+  mail: 1
+
+# Format des dates du menu (« Ignoré depuis le ... »), au format Java DateTimeFormatter.
+format-date: "dd/MM/yyyy"
+
+# Sons : « nom volume ton », vide = aucun son.
+sons:
+  # Un joueur ajouté à la liste.
+  ignorer: "block.note_block.bass 1 0.8"
+  # Un joueur retiré de la liste.
+  retirer: "entity.experience_orb.pickup 1 1.2"
+  # Changement de page et passage d'un menu à l'autre.
+  page: "ui.button.click 0.6 1"
+  # Action refusée (limite atteinte, joueur du staff...).
+  erreur: "entity.villager.no 1 1"
+
+# Les deux menus (la liste, et le choix d'un joueur connecté à ignorer). Les textes sont dans messages.yml.
+# Cases numérotées de 0 (en haut à gauche) à lignes x 9 - 1 ; « 10-16 » = les cases 10 à 16.
+menu:
+  lignes: 5
+  # Cases des têtes, dans l'ordre de remplissage.
+  cases:
+    - 10-16
+    - 19-25
+    - 28-34
+  fond:
+    matiere: BLACK_STAINED_GLASS_PANE
+    cases:
+      - 0-9
+      - 17-18
+      - 26-27
+      - 35-44
+  # Explications et nombre de joueurs ignorés.
+  info:
+    case: 4
+    matiere: BOOK
+  # Affiché à la place des têtes quand il n'y a personne.
+  vide:
+    case: 22
+    matiere: LIME_DYE
+  precedent:
+    case: 39
+    matiere: ARROW
+  suivant:
+    case: 41
+    matiere: ARROW
+  # Bouton qui ouvre le choix d'un joueur connecté à ignorer (menu de la liste seulement).
+  ajouter:
+    case: 40
+    matiere: WRITABLE_BOOK
+  # Retour au menu de la liste (menu du choix seulement).
+  retour:
+    case: 36
+    matiere: PAPER
+  # Bouton du menu de la liste qui lance une commande (un menu parent par exemple) ; commande vide = pas de bouton.
+  quitter:
+    case: 36
+    matiere: PAPER
+    commande: ""
