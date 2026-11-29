@@ -76,16 +76,16 @@ commandes:
 # Format des dates du menu (« Ignoré depuis le ... »), au format Java DateTimeFormatter.
 format-date: "dd/MM/yyyy"
 
-# Sons : « nom volume ton », vide = aucun son.
+# Sons (charte des sons SkyHand) : « nom volume ton », vide = aucun son. Chacun n'est joué qu'au joueur concerné.
 sons:
   # Un joueur ajouté à la liste.
-  ignorer: "block.note_block.bass 1 0.8"
+  ignorer: "entity.experience_orb.pickup 0.35 1.2"
   # Un joueur retiré de la liste.
-  retirer: "entity.experience_orb.pickup 1 1.2"
+  retirer: "entity.experience_orb.pickup 0.35 1.2"
   # Changement de page et passage d'un menu à l'autre.
-  page: "ui.button.click 0.6 1"
-  # Action refusée (limite atteinte, joueur du staff...).
-  erreur: "entity.villager.no 1 1"
+  page: "item.book.page_turn 0.8 1.0"
+  # Action refusée (limite atteinte, joueur du staff, message bloqué...).
+  erreur: "entity.villager.no 0.6 1.0"
 
 # Les deux menus (la liste, et le choix d'un joueur connecté à ignorer). Les textes sont dans messages.yml.
 # Cases numérotées de 0 (en haut à gauche) à lignes x 9 - 1 ; « 10-16 » = les cases 10 à 16.
