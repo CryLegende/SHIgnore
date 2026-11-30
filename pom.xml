@@ -6,7 +6,7 @@
 
     <groupId>org.Cry_Legende</groupId>
     <artifactId>SHIgnore</artifactId>
-    <version>1.1</version>
+    <version>1.2</version>
     <packaging>jar</packaging>
 
     <name>SHIgnore</name>
@@ -61,12 +61,13 @@
             <scope>provided</scope>
         </dependency>
         <!-- Facultatifs à l'exécution (softdepend), chacun lu par une seule classe du paquet « liens ».
-             ChatControl et TradeSystem n'ont pas de dépôt Maven : jars du serveur installés dans le dépôt local
+             TradeSystem n'a pas de dépôt Maven : jar du serveur installé dans le dépôt local
              (mvn install:install-file -Dfile=<jar> -DgroupId=... -DartifactId=... -Dversion=... -Dpackaging=jar). -->
+        <!-- Jar installé dans le dépôt Maven local (mvn install dans SHChatControl) -->
         <dependency>
-            <groupId>org.mineacademy</groupId>
-            <artifactId>ChatControl</artifactId>
-            <version>12.2.20</version>
+            <groupId>org.Cry_Legende</groupId>
+            <artifactId>SHChatControl</artifactId>
+            <version>1.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

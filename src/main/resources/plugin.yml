@@ -4,10 +4,10 @@ main: org.Cry_Legende.sHIgnore.SHIgnore
 api-version: '1.21'
 author: Cry_Legende
 description: Ignorer un joueur partout sur le réseau, avec le menu de ses joueurs ignorés.
-# Tous facultatifs. ChatControl : chat, messages privés et mentions. SuperiorSkyblock2 : invitations d'île.
+# Tous facultatifs. SHChatControl : chat, messages privés et mentions. SuperiorSkyblock2 : invitations d'île.
 # TradeSystem : demandes d'échange. SHSkins : skin des têtes du menu.
 softdepend:
-  - ChatControl
+  - SHChatControl
   - SuperiorSkyblock2
   - TradeSystem
   - SHSkins

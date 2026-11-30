@@ -67,9 +67,9 @@ public final class SHIgnore extends JavaPlugin {
         pm.registerEvents(new Ecouteurs(this), this);
         pm.registerEvents(menus, this);
         List<String> liens = new java.util.ArrayList<>();
-        if (pm.isPluginEnabled("ChatControl")) {
-            pm.registerEvents(new LienChatControl(this), this);
-            liens.add("ChatControl");
+        if (pm.isPluginEnabled("SHChatControl")) {
+            pm.registerEvents(new LienChat(this), this);
+            liens.add("SHChatControl");
         }
         if (pm.isPluginEnabled("SuperiorSkyblock2")) {
             pm.registerEvents(new LienIle(this), this);

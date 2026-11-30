@@ -21,13 +21,12 @@
 #   shignore.admin.list, shignore.admin.reload   Une par sous-commande (op par défaut).
 #
 # Ce qui est bloqué :
-#   - le chat, les messages privés et les mentions passent par ChatControl (le chat de tout autre plugin qui respecte
-#     les destinataires du chat de Paper est filtré aussi) ;
+#   - le chat, les messages privés et les mentions passent par SHChatControl (le chat de tout autre plugin qui
+#     respecte les destinataires du chat de Paper est filtré aussi) ;
 #   - les invitations d'île par SuperiorSkyblock2 et les demandes d'échange par TradeSystem, d'où qu'elles viennent
 #     (commande, menu, clic sur le joueur) ;
 #   - les autres demandes par leur commande, listée dans « commandes » plus bas.
-# Le staff (shignore.bypass) passe toujours. Dans ChatControl, la section Ignore doit rester coupée (Enabled: false) :
-# c'est ce plugin qui répond à /ignore.
+# Le staff (shignore.bypass) passe toujours.
 #
 # Un reload valide les deux fichiers avant de les appliquer : si l'un est invalide, rien ne change et le message donne
 # le fichier et l'erreur. Il ne touche pas aux listes. Demande un redémarrage : la section base-de-donnees.

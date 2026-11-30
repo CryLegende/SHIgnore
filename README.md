@@ -19,7 +19,7 @@ choisir un joueur connecté à ignorer. `/ignore <joueur>` ignore un joueur (con
 
 Un joueur ignoré :
 
-- ne s'affiche plus dans le chat de celui qui l'ignore, et ne peut plus le mentionner (ChatControl) ;
+- ne s'affiche plus dans le chat de celui qui l'ignore, et ne peut plus le mentionner (SHChatControl) ;
 - ne peut plus lui écrire en privé (`/msg`, `/r`...) ;
 - ne peut plus lui envoyer de demande : invitation d'île (SuperiorSkyblock2), échange (TradeSystem), et toute demande
   par commande listée dans `commandes` (`/tpa`, `/tpahere`, `/duel`, `/mail` par défaut).
@@ -36,9 +36,7 @@ Utilisé sur : **Opale · Lobby**.
 
 1. Mettre le jar dans `plugins/`, démarrer une fois, puis remplir `base-de-donnees` dans `config.yml` (la table est
    créée au démarrage).
-2. Dans ChatControl, couper la section `Ignore` (`Enabled: false`) : SHIgnore répond à `/ignore` et ChatControl ne
-   rend pas la commande sans redémarrage.
-3. Donner `shignore.bypass` au staff.
+2. Donner `shignore.bypass` au staff.
 
 ## Pour un autre plugin
 
@@ -47,9 +45,9 @@ Les réponses viennent de la mémoire : immédiates, utilisables depuis n'import
 
 ## Dépendances
 
-- Optionnelles : `ChatControl`, `SuperiorSkyblock2`, `TradeSystem`, `SHSkins`
+- Optionnelles : `SHChatControl`, `SuperiorSkyblock2`, `TradeSystem`, `SHSkins`
 
-Chacune est lue par une seule classe : ChatControl (`LienChatControl`), SuperiorSkyblock2 (`LienIle`), TradeSystem
+Chacune est lue par une seule classe : SHChatControl (`LienChat`), SuperiorSkyblock2 (`LienIle`), TradeSystem
 (`LienEchange`), SHSkins pour le skin des têtes (`LienSkins`).
 
 ## Commandes
@@ -89,9 +87,9 @@ Java 25 et Maven :
 mvn clean package
 ```
 
-Le jar est généré dans `target/`. ChatControl et TradeSystem n'ont pas de dépôt Maven : installer leurs jars dans le
-dépôt local avec `mvn install:install-file -Dfile=<jar> -DpomFile=<pom minimal>` (`org.mineacademy:ChatControl:12.2.20`,
-`de.codingair:TradeSystem:2.6.3-p26`). SHSkins vient de `mvn install` dans SHSkins-Velocity.
+Le jar est généré dans `target/`. TradeSystem n'a pas de dépôt Maven : installer son jar dans le dépôt local avec
+`mvn install:install-file -Dfile=<jar> -DpomFile=<pom minimal>` (`de.codingair:TradeSystem:2.6.3-p26`). SHSkins vient
+de `mvn install` dans SHSkins-Velocity, SHChatControl de `mvn install` dans SHChatControl.
 
 ---
 

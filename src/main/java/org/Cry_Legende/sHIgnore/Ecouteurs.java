@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * Ce que Paper apporte sans autre plugin : le chat de Paper (pour un chat que ChatControl ne gère pas), les demandes
+ * Ce que Paper apporte sans autre plugin : le chat de Paper (pour un chat que SHChatControl ne gère pas), les demandes
  * par commande de la section « commandes », et la relecture de la liste à la connexion.
  */
 final class Ecouteurs implements Listener {
@@ -28,8 +28,8 @@ final class Ecouteurs implements Listener {
     }
 
     /**
-     * Chat de Paper. Quand ChatControl envoie lui-même le message, il a déjà annulé l'évènement et rien ne se passe ici ;
-     * un chat qui laisse Paper l'envoyer (un monde sans salon, un autre plugin) perd les lecteurs qui ignorent l'auteur.
+     * Chat de Paper. Quand SHChatControl envoie lui-même le message, il a déjà repris ses destinataires et rien ne se
+     * passe ici ; un chat qui laisse Paper l'envoyer (un autre plugin) perd les lecteurs qui ignorent l'auteur.
      */
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void chat(AsyncChatEvent e) {
