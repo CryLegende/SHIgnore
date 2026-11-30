@@ -48,8 +48,8 @@ final class Base {
         HikariConfig h = new HikariConfig();
         h.setDriverClassName("org.mariadb.jdbc.Driver");
         h.setJdbcUrl("jdbc:mariadb://" + c.getString("hote", "localhost") + ":" + c.getInt("port", 3306) + "/"
-                + c.getString("base", "Global"));
-        h.setUsername(c.getString("utilisateur", "Serveur"));
+                + c.getString("base", "skyhand"));
+        h.setUsername(c.getString("utilisateur", "shignore"));
         h.setPassword(c.getString("mot-de-passe", ""));
         h.setMaximumPoolSize(Math.max(1, c.getInt("connexions", 3)));
         h.setMinimumIdle(1);

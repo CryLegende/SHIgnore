@@ -36,8 +36,8 @@
 base-de-donnees:
   hote: localhost
   port: 3306
-  base: Global
-  utilisateur: Serveur
+  base: skyhand
+  utilisateur: shignore
   mot-de-passe: CHANGE_ME
   table: shignore
   # Connexions ouvertes en même temps vers la base.
