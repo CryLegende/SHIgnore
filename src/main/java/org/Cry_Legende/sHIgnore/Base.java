@@ -10,7 +10,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -29,10 +28,6 @@ import java.util.regex.Pattern;
 final class Base {
 
     private static final Pattern NOM_TABLE = Pattern.compile("[A-Za-z0-9_]{1,64}");
-
-    /** Une ligne à reprendre d'un autre plugin. */
-    record Ligne(UUID joueur, UUID cible, String nom, long depuis) {
-    }
 
     private final HikariDataSource source;
     private final String table;
@@ -78,7 +73,7 @@ final class Base {
         }
     }
 
-    /** Toute la table, regroupée par joueur. Appelé hors du fil de la base (démarrage, import). */
+    /** Toute la table, regroupée par joueur. Appelé hors du fil de la base (démarrage). */
     Map<UUID, Map<UUID, Ignore>> toutLire() throws SQLException {
         Map<UUID, Map<UUID, Ignore>> tout = new HashMap<>();
         try (Connection c = source.getConnection();
@@ -151,22 +146,6 @@ final class Base {
                 ps.executeUpdate();
             }
         });
-    }
-
-    /** Ajoute les lignes absentes ; rend le nombre de lignes ajoutées. Appelé hors du fil de la base. */
-    int importer(List<Ligne> lignes) throws SQLException {
-        int ajoutees = 0;
-        try (Connection c = source.getConnection();
-             PreparedStatement ps = c.prepareStatement("INSERT IGNORE INTO `" + table + "` (`joueur`, `cible`, `nom`, `depuis`) VALUES (?, ?, ?, ?)")) {
-            for (Ligne l : lignes) {
-                ps.setString(1, l.joueur().toString());
-                ps.setString(2, l.cible().toString());
-                ps.setString(3, l.nom());
-                ps.setLong(4, l.depuis());
-                ajoutees += ps.executeUpdate();
-            }
-        }
-        return ajoutees;
     }
 
     /** Attend les écritures en cours puis ferme les connexions. */

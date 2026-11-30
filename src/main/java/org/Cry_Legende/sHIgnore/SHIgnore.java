@@ -15,7 +15,6 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -176,34 +175,6 @@ public final class SHIgnore extends JavaPlugin {
         if (baseChangee) {
             t.envoyer(sender, "admin.reload-redemarrage");
         }
-    }
-
-    void importer(CommandSender sender) {
-        File dossier = new File(getDataFolder().getParentFile(), "Essentials/userdata");
-        if (!dossier.isDirectory()) {
-            textes.envoyer(sender, "admin.import-absent", "dossier", dossier.getPath());
-            return;
-        }
-        textes.envoyer(sender, "admin.import-debut");
-        Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
-            try {
-                ImportEssentials.Lecture lecture = ImportEssentials.lire(dossier);
-                List<Base.Ligne> lignes = lecture.lignes().stream().map(l -> {
-                    String nom = Bukkit.getOfflinePlayer(l.cible()).getName();
-                    return nom == null ? l : new Base.Ligne(l.joueur(), l.cible(), nom, l.depuis());
-                }).toList();
-                int ajoutees = base.importer(lignes);
-                Map<UUID, Map<UUID, Ignore>> tout = base.toutLire();
-                Bukkit.getScheduler().runTask(this, () -> {
-                    liste.toutRemplacer(tout);
-                    textes.envoyer(sender, "admin.import-fin", "ajoutes", String.valueOf(ajoutees),
-                            "joueurs", String.valueOf(lecture.joueurs()), "deja", String.valueOf(lignes.size() - ajoutees));
-                });
-            } catch (SQLException | RuntimeException e) {
-                getLogger().log(Level.WARNING, "Import d'EssentialsX interrompu.", e);
-                Bukkit.getScheduler().runTask(this, () -> textes.envoyer(sender, "admin.import-erreur", "erreur", String.valueOf(e.getMessage())));
-            }
-        });
     }
 
     void jouer(Player p, Sound son) {

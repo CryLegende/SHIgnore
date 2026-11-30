@@ -11,7 +11,6 @@
 #   /ignore <joueur>           Ignore un joueur, connecté ou non, ou ne l'ignore plus s'il l'était déjà.
 #   /shignore list <joueur>    Ouvre le menu des joueurs ignorés d'un joueur pour le consulter ou le modifier
 #                              (depuis la console : la liste dans le chat).
-#   /shignore import           Reprend les listes d'ignorés d'EssentialsX (plugins/Essentials/userdata) sans doublon.
 #   /shignore reload           Recharge config.yml et messages.yml.
 #
 # Permissions :
@@ -19,7 +18,7 @@
 #   shignore.bypass            Ne peut pas être ignoré, ses messages et demandes passent toujours (op par défaut,
 #                              à donner au staff).
 #   shignore.admin             Toutes les sous-commandes de /shignore (op par défaut).
-#   shignore.admin.list, shignore.admin.import, shignore.admin.reload   Une par sous-commande (op par défaut).
+#   shignore.admin.list, shignore.admin.reload   Une par sous-commande (op par défaut).
 #
 # Ce qui est bloqué :
 #   - le chat, les messages privés et les mentions passent par ChatControl (le chat de tout autre plugin qui respecte

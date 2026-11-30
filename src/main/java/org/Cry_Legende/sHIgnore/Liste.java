@@ -96,7 +96,7 @@ final class Liste {
         }
     }
 
-    /** Tout remplacer (démarrage, import). */
+    /** Tout remplacer (démarrage). */
     void toutRemplacer(Map<UUID, Map<UUID, Ignore>> lues) {
         parJoueur.clear();
         lues.forEach((joueur, liste) -> {

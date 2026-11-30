@@ -17,7 +17,7 @@ import java.util.UUID;
  */
 final class Commandes implements TabExecutor {
 
-    private static final List<String> SOUS_COMMANDES = List.of("list", "import", "reload");
+    private static final List<String> SOUS_COMMANDES = List.of("list", "reload");
 
     private final SHIgnore plugin;
 
@@ -98,7 +98,6 @@ final class Commandes implements TabExecutor {
         }
         switch (sous) {
             case "reload" -> plugin.recharger(sender);
-            case "import" -> plugin.importer(sender);
             case "list" -> liste(sender, args);
             default -> t.envoyer(sender, "admin.usage", "sous-commandes", "<" + String.join("|", permises) + ">");
         }

@@ -25,7 +25,7 @@ commands:
       - ignorer
   shignore:
     description: Administration de SHIgnore.
-    usage: /<command> <list|import|reload>
+    usage: /<command> <list|reload>
 
 permissions:
   shignore.use:
@@ -39,13 +39,9 @@ permissions:
     default: op
     children:
       shignore.admin.list: true
-      shignore.admin.import: true
       shignore.admin.reload: true
   shignore.admin.list:
     description: Ouvrir et modifier la liste des joueurs ignorés d'un joueur.
-    default: op
-  shignore.admin.import:
-    description: Reprendre les listes d'ignorés d'EssentialsX.
     default: op
   shignore.admin.reload:
     description: Recharger config.yml et messages.yml.
