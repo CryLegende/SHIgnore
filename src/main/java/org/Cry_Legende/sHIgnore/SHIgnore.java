@@ -4,15 +4,12 @@ import net.kyori.adventure.sound.Sound;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
@@ -34,13 +31,9 @@ public final class SHIgnore extends JavaPlugin {
     @Override
     public void onEnable() {
         declarerPermissions();
-        saveDefaultConfig();
-        if (!new File(getDataFolder(), "messages.yml").exists()) {
-            saveResource("messages.yml", false);
-        }
         try {
             configBrute = lire("config.yml");
-            reglages = Reglages.lire(configBrute);
+            reglages = Reglages.lire(configBrute, getLogger());
             textes = new Textes(lireTextes());
         } catch (RuntimeException e) {
             getLogger().severe("Configuration invalide, plugin désactivé. " + e.getMessage());
@@ -158,7 +151,7 @@ public final class SHIgnore extends JavaPlugin {
         String fichier = "config.yml";
         try {
             brute = lire("config.yml");
-            r = Reglages.lire(brute);
+            r = Reglages.lire(brute, getLogger());
             fichier = "messages.yml";
             t = new Textes(lireTextes());
         } catch (RuntimeException e) {
@@ -231,26 +224,20 @@ public final class SHIgnore extends JavaPlugin {
     }
 
     private YamlConfiguration lireTextes() {
-        YamlConfiguration fichier = lire("messages.yml");
-        fichier.setDefaults(defauts("messages.yml"));
-        return fichier;
+        return lire("messages.yml");
     }
 
+    /**
+     * Lit un fichier du dossier du plugin, complété des options nouvelles du jar, avec les valeurs du jar par défaut.
+     * Les commandes de la section « commandes » sont celles du serveur : les exemples du jar n'y sont pas ajoutés.
+     */
     private YamlConfiguration lire(String nom) {
-        YamlConfiguration fichier = new YamlConfiguration();
         try {
-            fichier.load(new File(getDataFolder(), nom));
+            return nom.equals("config.yml") ? FichierConfig.charger(this, nom, "commandes") : FichierConfig.charger(this, nom);
         } catch (Exception e) {
-            throw new IllegalArgumentException(nom + " illisible, " + e.getMessage());
+            Throwable cause = e instanceof InvalidConfigurationException && e.getCause() instanceof InvalidConfigurationException
+                    ? e.getCause() : e;
+            throw new IllegalArgumentException(nom + " illisible, " + cause.getMessage());
         }
-        if (nom.equals("config.yml")) {
-            fichier.setDefaults(defauts("config.yml"));
-        }
-        return fichier;
-    }
-
-    private YamlConfiguration defauts(String nom) {
-        InputStream flux = getResource(nom);
-        return flux == null ? new YamlConfiguration() : YamlConfiguration.loadConfiguration(new InputStreamReader(flux, StandardCharsets.UTF_8));
     }
 }

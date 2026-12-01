@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Logger;
 
 /**
  * Les réglages de config.yml, lus et vérifiés d'un coup : une erreur arrête la lecture avec la clé fautive, et un
@@ -58,7 +59,7 @@ final class Reglages {
     final Bouton quitter;
     final String commandeQuitter;
 
-    private Reglages(YamlConfiguration c) {
+    private Reglages(YamlConfiguration c, Logger log) {
         limite = Math.max(1, c.getInt("limite", 200));
         sensInverse = c.getBoolean("sens-inverse", true);
         chat = c.getBoolean("bloquer.chat", true);
@@ -87,21 +88,21 @@ final class Reglages {
         if (cases.isEmpty()) {
             throw new IllegalArgumentException("menu.cases est vide");
         }
-        fond = matiere(c, "menu.fond.matiere", Material.BLACK_STAINED_GLASS_PANE);
+        fond = matiere(c, log, "menu.fond.matiere", Material.BLACK_STAINED_GLASS_PANE);
         casesFond = plages(c.getStringList("menu.fond.cases"), taille, "menu.fond.cases");
-        info = bouton(c, "menu.info", taille);
-        vide = bouton(c, "menu.vide", taille);
-        precedent = bouton(c, "menu.precedent", taille);
-        suivant = bouton(c, "menu.suivant", taille);
-        ajouter = bouton(c, "menu.ajouter", taille);
-        retour = bouton(c, "menu.retour", taille);
-        quitter = bouton(c, "menu.quitter", taille);
+        info = bouton(c, log, "menu.info", taille);
+        vide = bouton(c, log, "menu.vide", taille);
+        precedent = bouton(c, log, "menu.precedent", taille);
+        suivant = bouton(c, log, "menu.suivant", taille);
+        ajouter = bouton(c, log, "menu.ajouter", taille);
+        retour = bouton(c, log, "menu.retour", taille);
+        quitter = bouton(c, log, "menu.quitter", taille);
         String commande = c.getString("menu.quitter.commande", "").trim();
         commandeQuitter = commande.startsWith("/") ? commande.substring(1) : commande;
     }
 
-    static Reglages lire(YamlConfiguration fichier) {
-        return new Reglages(fichier);
+    static Reglages lire(YamlConfiguration fichier, Logger log) {
+        return new Reglages(fichier, log);
     }
 
     private static Map<String, List<Demande>> lireDemandes(ConfigurationSection s) {
@@ -125,22 +126,30 @@ final class Reglages {
         return out;
     }
 
-    private static Bouton bouton(YamlConfiguration c, String chemin, int taille) {
+    private static Bouton bouton(YamlConfiguration c, Logger log, String chemin, int taille) {
         int caseMenu = c.getInt(chemin + ".case", -1);
         if (caseMenu >= taille) {
             throw new IllegalArgumentException(chemin + ".case hors du menu (" + caseMenu + ")");
         }
-        return new Bouton(caseMenu, matiere(c, chemin + ".matiere", Material.STONE));
+        return new Bouton(caseMenu, matiere(c, log, chemin + ".matiere", Material.STONE));
     }
 
-    private static Material matiere(YamlConfiguration c, String chemin, Material defaut) {
+    /**
+     * Matière d'un objet de menu. Un nom inconnu (faute de frappe, objet renommé par une mise à jour du jeu) ou qui
+     * n'est pas un objet est signalé en console et remplacé par {@code defaut} : le menu reste utilisable.
+     */
+    private static Material matiere(YamlConfiguration c, Logger log, String chemin, Material defaut) {
         String nom = c.getString(chemin);
         if (nom == null || nom.isBlank()) {
             return defaut;
         }
-        Material m = Material.matchMaterial(nom.trim());
-        if (m == null || !m.isItem() || m.isAir()) {
-            throw new IllegalArgumentException(chemin + " : matière inconnue (" + nom + ")");
+        Material m = NomsJeu.materiau(nom, log, "config.yml, " + chemin);
+        if (m == null) {
+            return defaut;
+        }
+        if (!m.isItem() || m.isAir()) {
+            log.warning("config.yml, " + chemin + " : « " + nom + " » n'est pas un objet, " + defaut.getKey() + " utilisé.");
+            return defaut;
         }
         return m;
     }
