@@ -21,7 +21,7 @@ Un joueur ignoré :
 
 - ne s'affiche plus dans le chat de celui qui l'ignore, et ne peut plus le mentionner (SHChatControl) ;
 - ne peut plus lui écrire en privé (`/msg`, `/r`...) ;
-- ne peut plus lui envoyer de demande : invitation d'île (SuperiorSkyblock2), échange (TradeSystem), et toute demande
+- ne peut plus lui envoyer de demande : invitation d'île (SuperiorSkyblock2), échange (SHEchange), et toute demande
   par commande listée dans `commandes` (`/tpa`, `/tpahere`, `/duel`, `/mail` par défaut).
 
 Avec `sens-inverse`, celui qui ignore ne peut pas non plus écrire ni envoyer de demande au joueur ignoré. Le staff
@@ -45,9 +45,9 @@ Les réponses viennent de la mémoire : immédiates, utilisables depuis n'import
 
 ## Dépendances
 
-- Optionnelles : `SHChatControl`, `SuperiorSkyblock2`, `TradeSystem`, `SHSkins`
+- Optionnelles : `SHChatControl`, `SuperiorSkyblock2`, `SHEchange`, `SHSkins`
 
-Chacune est lue par une seule classe : SHChatControl (`LienChat`), SuperiorSkyblock2 (`LienIle`), TradeSystem
+Chacune est lue par une seule classe : SHChatControl (`LienChat`), SuperiorSkyblock2 (`LienIle`), SHEchange
 (`LienEchange`), SHSkins pour le skin des têtes (`LienSkins`).
 
 ## Commandes
@@ -87,9 +87,8 @@ Java 25 et Maven :
 mvn clean package
 ```
 
-Le jar est généré dans `target/`. TradeSystem n'a pas de dépôt Maven : installer son jar dans le dépôt local avec
-`mvn install:install-file -Dfile=<jar> -DpomFile=<pom minimal>` (`de.codingair:TradeSystem:2.6.3-p26`). SHSkins vient
-de `mvn install` dans SHSkins-Velocity, SHChatControl de `mvn install` dans SHChatControl.
+Le jar est généré dans `target/`. SHSkins vient de `mvn install` dans SHSkins-Velocity, SHChatControl de `mvn install`
+dans SHChatControl, SHEchange de `mvn install` dans SHEchange.
 
 ---
 

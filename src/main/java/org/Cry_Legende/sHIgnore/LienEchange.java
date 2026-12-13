@@ -1,15 +1,14 @@
 package org.Cry_Legende.sHIgnore;
 
-import de.codingair.tradesystem.spigot.events.TradeRequestEvent;
-import org.bukkit.Bukkit;
+import org.Cry_Legende.sHEchange.api.DemandeEchangeEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 /**
- * Demandes d'échange de TradeSystem, d'où qu'elles viennent (commande ou clic sur le joueur). Seule classe qui touche
- * à TradeSystem : sans lui elle n'est jamais chargée.
+ * Demandes d'échange de SHEchange (évènement lancé juste avant qu'une demande parte). Seule classe qui touche à
+ * SHEchange : sans lui elle n'est jamais chargée.
  */
 final class LienEchange implements Listener {
 
@@ -20,15 +19,12 @@ final class LienEchange implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void demande(TradeRequestEvent e) {
-        if (!plugin.reglages().echanges || e.getSenderId() == null || e.getReceiverId() == null) {
+    public void demande(DemandeEchangeEvent e) {
+        if (!plugin.reglages().echanges) {
             return;
         }
-        Player p = Bukkit.getPlayer(e.getSenderId());
-        if (p == null) {
-            return;
-        }
-        if (plugin.filtre().bloquer(p, e.getReceiverId(), e.getReceiver(), Filtre.Sorte.DEMANDE)) {
+        Player cible = e.getCible();
+        if (plugin.filtre().bloquer(e.getDemandeur(), cible.getUniqueId(), cible.getName(), Filtre.Sorte.DEMANDE)) {
             e.setCancelled(true);
         }
     }

@@ -5,11 +5,11 @@ api-version: '1.21'
 author: Cry_Legende
 description: Ignorer un joueur partout sur le réseau, avec le menu de ses joueurs ignorés.
 # Tous facultatifs. SHChatControl : chat, messages privés et mentions. SuperiorSkyblock2 : invitations d'île.
-# TradeSystem : demandes d'échange. SHSkins : skin des têtes du menu.
+# SHEchange : demandes d'échange. SHSkins : skin des têtes du menu.
 softdepend:
   - SHChatControl
   - SuperiorSkyblock2
-  - TradeSystem
+  - SHEchange
   - SHSkins
 # Chargées par Paper dans le classloader du plugin : le serveur n'embarque que les pilotes MySQL et SQLite.
 libraries:

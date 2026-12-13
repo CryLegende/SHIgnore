@@ -68,9 +68,9 @@ public final class SHIgnore extends JavaPlugin {
             pm.registerEvents(new LienIle(this), this);
             liens.add("SuperiorSkyblock2");
         }
-        if (pm.isPluginEnabled("TradeSystem")) {
+        if (pm.isPluginEnabled("SHEchange")) {
             pm.registerEvents(new LienEchange(this), this);
-            liens.add("TradeSystem");
+            liens.add("SHEchange");
         }
 
         Commandes commandes = new Commandes(this);

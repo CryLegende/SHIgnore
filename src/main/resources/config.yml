@@ -23,7 +23,7 @@
 # Ce qui est bloqué :
 #   - le chat, les messages privés et les mentions passent par SHChatControl (le chat de tout autre plugin qui
 #     respecte les destinataires du chat de Paper est filtré aussi) ;
-#   - les invitations d'île par SuperiorSkyblock2 et les demandes d'échange par TradeSystem, d'où qu'elles viennent
+#   - les invitations d'île par SuperiorSkyblock2 et les demandes d'échange par SHEchange, d'où qu'elles viennent
 #     (commande, menu, clic sur le joueur) ;
 #   - les autres demandes par leur commande, listée dans « commandes » plus bas.
 # Le staff (shignore.bypass) passe toujours.
@@ -59,7 +59,7 @@ bloquer:
   mentions: true
   # Ses invitations sur son île (SuperiorSkyblock2).
   invitations-ile: true
-  # Ses demandes d'échange (TradeSystem).
+  # Ses demandes d'échange (SHEchange).
   echanges: true
 
 # Demandes envoyées par une commande : le nom de la commande et la position du pseudo visé (1 = le premier mot après
