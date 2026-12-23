@@ -1,5 +1,6 @@
 package org.Cry_Legende.sHIgnore;
 
+import java.util.function.Function;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -106,14 +107,35 @@ final class Ecouteurs implements Listener {
         return true;
     }
 
-    /** UUID du joueur visé : connecté ici, sinon déjà venu sur ce serveur ; null pour un mot qui n'est pas un joueur. */
+    /**
+     * UUID du joueur visé : connecté à ce nom, sinon déjà venu sur ce serveur, sinon connecté dont le pseudo commence par
+     * le mot (les commandes de demande acceptent un début de pseudo) ; null pour un mot qui n'est pas un joueur.
+     */
     private static UUID cible(String nom) {
-        Player enLigne = Bukkit.getPlayerExact(nom);
-        if (enLigne != null) {
-            return enLigne.getUniqueId();
+        OfflinePlayer vise = viser(nom, Bukkit.getPlayerExact(nom), Bukkit.getOfflinePlayerIfCached(nom),
+                Bukkit.getOnlinePlayers(), OfflinePlayer::getName);
+        return vise == null ? null : vise.getUniqueId();
+    }
+
+    /** La règle de {@link #cible} : entre plusieurs débuts de pseudo, le plus court, comme Bukkit.getPlayer. */
+    static <J> J viser(String nom, J connecte, J dejaVenu, Iterable<? extends J> connectes, Function<J, String> pseudo) {
+        if (connecte != null) {
+            return connecte;
         }
-        OfflinePlayer connu = Bukkit.getOfflinePlayerIfCached(nom);
-        return connu == null ? null : connu.getUniqueId();
+        if (dejaVenu != null) {
+            return dejaVenu;
+        }
+        String debut = nom.toLowerCase(Locale.ROOT);
+        J choisi = null;
+        int longueur = Integer.MAX_VALUE;
+        for (J joueur : connectes) {
+            String nomJoueur = pseudo.apply(joueur);
+            if (nomJoueur.length() < longueur && nomJoueur.toLowerCase(Locale.ROOT).startsWith(debut)) {
+                choisi = joueur;
+                longueur = nomJoueur.length();
+            }
+        }
+        return choisi;
     }
 
     private static String nomAffiche(UUID cible, String tape) {

@@ -27,6 +27,9 @@ Un joueur ignoré :
 Avec `sens-inverse`, celui qui ignore ne peut pas non plus écrire ni envoyer de demande au joueur ignoré. Le staff
 (`shignore.bypass`) ne peut pas être ignoré.
 
+Une demande est aussi refusée quand elle vise le début du pseudo d'un joueur connecté (`/tpa Max`) : joueur connecté au nom exact,
+puis joueur déjà venu à ce nom exact, puis le pseudo connecté le plus court qui commence par le mot.
+
 Les listes sont dans une table MariaDB partagée par tous les serveurs qui ont le plugin : la même liste partout, gardée
 pour toujours, relue à chaque connexion. Tout est gardé en mémoire, le chat ne fait aucune requête.
 
