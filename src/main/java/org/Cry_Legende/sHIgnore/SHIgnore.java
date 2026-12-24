@@ -1,6 +1,7 @@
 package org.Cry_Legende.sHIgnore;
 
 import net.kyori.adventure.sound.Sound;
+import org.Cry_Legende.socle.FichierConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;

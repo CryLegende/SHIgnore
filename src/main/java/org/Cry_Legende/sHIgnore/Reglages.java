@@ -2,6 +2,7 @@ package org.Cry_Legende.sHIgnore;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
+import org.Cry_Legende.socle.NomsJeu;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
