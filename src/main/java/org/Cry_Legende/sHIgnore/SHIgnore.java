@@ -2,6 +2,7 @@ package org.Cry_Legende.sHIgnore;
 
 import net.kyori.adventure.sound.Sound;
 import org.Cry_Legende.socle.FichierConfig;
+import org.Cry_Legende.socle.Socle;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
@@ -10,28 +11,32 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.logging.Level;
 
 public final class SHIgnore extends JavaPlugin {
 
-    private static SHIgnore instance;
+    /** Tant que la base ne répond pas au démarrage, elle est rappelée à cet intervalle (ticks). */
+    private static final long NOUVEL_ESSAI = 600L;
+
+    private static volatile SHIgnore instance;
 
     private volatile Reglages reglages;
     private volatile Textes textes;
     private YamlConfiguration configBrute;
     private final Liste liste = new Liste();
-    private Base base;
+    /** Null tant que la base n'a pas répondu et que les listes ne sont pas lues. */
+    private volatile Base base;
     private Filtre filtre;
     private Menus menus;
 
     @Override
     public void onEnable() {
-        declarerPermissions();
+        Socle.demarrer(this);
         try {
             configBrute = lire("config.yml");
             reglages = Reglages.lire(configBrute, getLogger());
@@ -42,17 +47,15 @@ public final class SHIgnore extends JavaPlugin {
             return;
         }
         try {
-            base = new Base(Objects.requireNonNull(configBrute.getConfigurationSection("base-de-donnees"), "section base-de-donnees absente"), getLogger());
-            base.creerTable();
-            liste.toutRemplacer(base.toutLire());
-        } catch (SQLException | RuntimeException e) {
-            getLogger().log(Level.SEVERE, "Base de données injoignable, plugin désactivé.", e);
-            if (base != null) {
-                base.fermer();
-                base = null;
-            }
+            base = ouvrirBase();
+        } catch (IllegalArgumentException | NullPointerException e) {
+            getLogger().severe("Configuration invalide, plugin désactivé. " + e.getMessage());
             getServer().getPluginManager().disablePlugin(this);
             return;
+        } catch (SQLException | RuntimeException e) {
+            getLogger().severe("Base de données injoignable (" + premiereLigne(e) + ") : personne n'est ignoré et les listes ne changent pas"
+                    + " en attendant. Nouvel essai toutes les 30 secondes.");
+            rappelerLaBase();
         }
         filtre = new Filtre(this);
         menus = new Menus(this);
@@ -81,11 +84,47 @@ public final class SHIgnore extends JavaPlugin {
             c.setTabCompleter(commandes);
         }
         instance = this;
-        // une liste changée sur un autre serveur pendant un chargement à chaud
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            relire(p.getUniqueId());
+        getLogger().info((base == null ? "" : "Listes chargées. ")
+                + (liens.isEmpty() ? "Aucun plugin relié." : "Relié à " + String.join(", ", liens) + "."));
+    }
+
+    /** Ouvre la base et lit toutes les listes ; les connexions sont refermées si une étape échoue. */
+    private Base ouvrirBase() throws SQLException {
+        Base b = new Base(Objects.requireNonNull(configBrute.getConfigurationSection("base-de-donnees"), "section base-de-donnees absente"), getLogger());
+        try {
+            b.creerTable();
+            liste.toutRemplacer(b.toutLire());
+            return b;
+        } catch (SQLException | RuntimeException e) {
+            b.fermer();
+            throw e;
         }
-        getLogger().info("Listes chargées. " + (liens.isEmpty() ? "Aucun plugin relié." : "Relié à " + String.join(", ", liens) + "."));
+    }
+
+    private void rappelerLaBase() {
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, (java.util.function.Consumer<BukkitTask>) tache -> {
+            try {
+                base = ouvrirBase();
+            } catch (SQLException | RuntimeException e) {
+                return;
+            }
+            tache.cancel();
+            getLogger().info("Base de données jointe, listes chargées.");
+        }, NOUVEL_ESSAI, NOUVEL_ESSAI);
+    }
+
+    private static String premiereLigne(Exception e) {
+        return String.valueOf(e.getMessage()).lines().findFirst().orElse("");
+    }
+
+    /** Les listes sont lues ; sinon le joueur est prié d'attendre : un changement fait maintenant serait perdu. */
+    boolean pret(Player joueur) {
+        if (base != null) {
+            return true;
+        }
+        textes.envoyer(joueur, "ignore.pas-charge");
+        jouer(joueur, reglages.sonErreur);
+        return false;
     }
 
     @Override
@@ -116,6 +155,10 @@ public final class SHIgnore extends JavaPlugin {
         if (liste.ignore(joueur.getUniqueId(), cible)) {
             return true;
         }
+        Base b = base;
+        if (b == null) {
+            return pret(joueur);
+        }
         if (cibleEnLigne != null && cibleEnLigne.hasPermission(Filtre.BYPASS)) {
             textes.envoyer(joueur, "ignore.staff", "joueur", nom);
             jouer(joueur, r.sonErreur);
@@ -128,21 +171,32 @@ public final class SHIgnore extends JavaPlugin {
         }
         Ignore i = new Ignore(cible, nom, System.currentTimeMillis());
         liste.ajouter(joueur.getUniqueId(), i);
-        base.ajouter(joueur.getUniqueId(), i);
+        b.ajouter(joueur.getUniqueId(), i);
         textes.envoyer(joueur, "ignore.ajoute", "joueur", nom);
         jouer(joueur, r.sonIgnorer);
         return true;
     }
 
     void retirer(UUID joueur, UUID cible) {
-        liste.retirer(joueur, cible);
-        base.retirer(joueur, cible);
+        Base b = base;
+        if (b != null) {
+            liste.retirer(joueur, cible);
+            b.retirer(joueur, cible);
+        }
     }
 
-    /** Relit en base la liste d'un joueur (connexion) sans perdre un changement fait ici pendant la lecture. */
-    void relire(UUID joueur) {
-        long version = liste.versionActuelle(joueur);
-        base.lire(joueur, lue -> liste.remplacer(joueur, lue, version));
+    /** Un joueur arrive : sa liste est relue sans perdre un changement fait ici pendant la lecture, son pseudo mis à jour chez les autres. */
+    void arrivee(Player joueur) {
+        Base b = base;
+        if (b == null) {
+            return;
+        }
+        UUID id = joueur.getUniqueId();
+        long version = liste.versionActuelle(id);
+        b.lire(id, lue -> liste.remplacer(id, lue, version));
+        if (liste.renommer(id, joueur.getName())) {
+            b.renommer(id, joueur.getName());
+        }
     }
 
     void recharger(CommandSender sender) {
@@ -189,10 +243,6 @@ public final class SHIgnore extends JavaPlugin {
         return liste;
     }
 
-    Base base() {
-        return base;
-    }
-
     Filtre filtre() {
         return filtre;
     }
@@ -204,24 +254,6 @@ public final class SHIgnore extends JavaPlugin {
     private static String section(YamlConfiguration c) {
         var s = c.getConfigurationSection("base-de-donnees");
         return s == null ? "" : s.getValues(true).toString();
-    }
-
-    /**
-     * Le premier chargement à chaud d'un plugin ne déclare pas les permissions de son plugin.yml au serveur : celles
-     * qui sont à « true » par défaut seraient refusées aux joueurs. Ne fait rien au démarrage normal du serveur.
-     */
-    private void declarerPermissions() {
-        PluginManager pm = getServer().getPluginManager();
-        int n = 0;
-        for (org.bukkit.permissions.Permission p : getPluginMeta().getPermissions()) {
-            if (pm.getPermission(p.getName()) == null) {
-                pm.addPermission(p);
-                n++;
-            }
-        }
-        if (n > 0) {
-            getLogger().info(n + " permission(s) déclarée(s) au serveur, absentes après un chargement à chaud.");
-        }
     }
 
     private YamlConfiguration lireTextes() {

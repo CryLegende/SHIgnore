@@ -57,6 +57,8 @@ final class Base {
         h.setConnectionTimeout(5000);
         h.setMaxLifetime(1_800_000);
         h.setKeepaliveTime(60_000);
+        // une base injoignable se dit en une ligne, par la première requête, sans trace à chaque nouvel essai
+        h.setInitializationFailTimeout(-1);
         this.source = new HikariDataSource(h);
     }
 

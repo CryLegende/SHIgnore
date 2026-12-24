@@ -15,6 +15,7 @@ ignore:
   staff: "&7&l« &c&lSH &8&l» &c{joueur} &7fait partie du staff et ne peut pas être ignoré."
   limite: "&7&l« &c&lSH &8&l» &7Vous ignorez déjà &c{limite} &7joueurs, le maximum. Retirez-en un dans [/ignore]."
   console: "&7&l« &c&lSH &8&l» &7Cette commande se lance en jeu."
+  # La base de données ne répond pas encore : rien ne changerait pour de bon.
   pas-charge: "&7&l« &6&lSH &8&l» &7Votre liste se charge encore, réessayez dans un instant."
 
 # Envoyés à celui qui est bloqué. Le chat et les mentions sont bloqués sans message.

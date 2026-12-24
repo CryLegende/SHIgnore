@@ -31,7 +31,8 @@ Une demande est aussi refusée quand elle vise le début du pseudo d'un joueur c
 puis joueur déjà venu à ce nom exact, puis le pseudo connecté le plus court qui commence par le mot.
 
 Les listes sont dans une table MariaDB partagée par tous les serveurs qui ont le plugin : la même liste partout, gardée
-pour toujours, relue à chaque connexion. Tout est gardé en mémoire, le chat ne fait aucune requête.
+pour toujours, relue à chaque connexion. Tout est gardé en mémoire, le chat ne fait aucune requête. Si la base ne répond pas au
+démarrage, elle est rappelée toutes les 30 secondes et `/ignore` demande d'attendre.
 
 Utilisé sur : **Opale · Lobby**.
 
@@ -57,8 +58,8 @@ Chacune est lue par une seule classe : SHChatControl (`LienChat`), SuperiorSkybl
 
 | Commande | Alias | Description | Permission |
 |---|---|---|---|
-| `/ignore` | `/ig`, `/ignorer` | Menu des joueurs ignorés (aussi avec `/ignore liste`). | — |
-| `/ignore <joueur>` | `/ig`, `/ignorer` | Ignorer un joueur, ou ne plus l'ignorer. | — |
+| `/ignore` | `/ig`, `/ignorer` | Menu des joueurs ignorés (aussi avec `/ignore liste`). | `shignore.use` |
+| `/ignore <joueur>` | `/ig`, `/ignorer` | Ignorer un joueur, ou ne plus l'ignorer. | `shignore.use` |
 | `/shignore list <joueur>` | — | Menu des joueurs ignorés d'un joueur (la liste dans le chat depuis la console). | `shignore.admin.list` |
 | `/shignore reload` | — | Recharge `config.yml` et `messages.yml`. | `shignore.admin.reload` |
 
