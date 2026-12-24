@@ -58,6 +58,11 @@ final class Menus implements Listener {
         Reglages r = plugin.reglages();
         Textes t = plugin.textes();
         boolean sienne = lecteur.getUniqueId().equals(proprietaire);
+        if (!sienne && !lecteur.hasPermission("shignore.admin.list")) {
+            // droit retiré pendant que le menu était ouvert
+            lecteur.closeInventory();
+            return;
+        }
         List<Ignore> liste = plugin.liste().de(proprietaire);
         int parPage = r.cases.size();
         int pages = Math.max(1, (liste.size() + parPage - 1) / parPage);
@@ -170,11 +175,12 @@ final class Menus implements Listener {
     }
 
     private void retirer(Player qui, UUID proprietaire, Ignore ig) {
-        if (!plugin.liste().ignore(proprietaire, ig.cible())) {
+        boolean sienne = qui.getUniqueId().equals(proprietaire);
+        if (!plugin.liste().ignore(proprietaire, ig.cible()) || !sienne && !qui.hasPermission("shignore.admin.list")) {
             return;
         }
         plugin.retirer(proprietaire, ig.cible());
-        if (qui.getUniqueId().equals(proprietaire)) {
+        if (sienne) {
             plugin.textes().envoyer(qui, "ignore.retire", "joueur", ig.nom());
         }
         plugin.jouer(qui, plugin.reglages().sonRetirer);

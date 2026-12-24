@@ -78,7 +78,7 @@ final class Ecouteurs implements Listener {
                 continue;
             }
             String nom = mots[d.position()];
-            UUID cible = cible(nom);
+            UUID cible = cible(p, nom);
             if (cible == null) {
                 continue;
             }
@@ -91,11 +91,7 @@ final class Ecouteurs implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void connexion(PlayerJoinEvent e) {
-        Player p = e.getPlayer();
-        plugin.relire(p.getUniqueId());
-        if (plugin.liste().renommer(p.getUniqueId(), p.getName())) {
-            plugin.base().renommer(p.getUniqueId(), p.getName());
-        }
+        plugin.arrivee(e.getPlayer());
     }
 
     private static boolean sousCommande(String[] mots, List<String> sous) {
@@ -109,11 +105,12 @@ final class Ecouteurs implements Listener {
 
     /**
      * UUID du joueur visé : connecté à ce nom, sinon déjà venu sur ce serveur, sinon connecté dont le pseudo commence par
-     * le mot (les commandes de demande acceptent un début de pseudo) ; null pour un mot qui n'est pas un joueur.
+     * le mot (les commandes de demande acceptent un début de pseudo) et que l'émetteur voit ; null pour un mot qui n'est pas
+     * un joueur.
      */
-    private static UUID cible(String nom) {
+    private static UUID cible(Player emetteur, String nom) {
         OfflinePlayer vise = viser(nom, Bukkit.getPlayerExact(nom), Bukkit.getOfflinePlayerIfCached(nom),
-                Bukkit.getOnlinePlayers(), OfflinePlayer::getName);
+                Bukkit.getOnlinePlayers().stream().filter(emetteur::canSee).toList(), OfflinePlayer::getName);
         return vise == null ? null : vise.getUniqueId();
     }
 

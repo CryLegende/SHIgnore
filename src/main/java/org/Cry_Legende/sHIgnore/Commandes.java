@@ -41,6 +41,13 @@ final class Commandes implements TabExecutor {
             t.envoyer(sender, "ignore.console");
             return;
         }
+        if (!p.hasPermission("shignore.use")) {
+            t.envoyer(p, "admin.sans-droit");
+            return;
+        }
+        if (!plugin.pret(p)) {
+            return;
+        }
         if (args.length == 0 || args[0].equalsIgnoreCase("liste") || args[0].equalsIgnoreCase("list")) {
             plugin.menus().ouvrirListe(p, p.getUniqueId(), p.getName(), 0);
             return;
@@ -53,6 +60,10 @@ final class Commandes implements TabExecutor {
         }
         Ignore deja = plugin.liste().parNom(p.getUniqueId(), nom);
         Player enLigne = Bukkit.getPlayerExact(nom);
+        if (enLigne != null && !p.canSee(enLigne)) {
+            // un membre du staff invisible reçoit la réponse d'un absent : « fait partie du staff » dirait qu'il est là
+            enLigne = null;
+        }
         UUID cible;
         String nomExact;
         if (enLigne != null) {
@@ -161,7 +172,7 @@ final class Commandes implements TabExecutor {
             }
             return out;
         }
-        if (args.length != 1 || !(sender instanceof Player p)) {
+        if (args.length != 1 || !(sender instanceof Player p) || !p.hasPermission("shignore.use")) {
             return out;
         }
         List<String> noms = visibles(sender);
